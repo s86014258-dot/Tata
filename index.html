@@ -9,15 +9,14 @@
 </head>
 <body>
 
-    <!-- Шапка сайта -->
+        <!-- Шапка сайта -->
     <header class="header">
         <div class="container">
             <a href="#" class="logo">Название сайта</a>
             
-            <!-- Поисковик в шапке -->
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="Поиск товаров (бор, маски, наконечник)...">
-                <span class="search-icon"></span>
+                <span class="search-icon">🔍</span>
             </div>
 
             <nav class="nav">
@@ -25,10 +24,10 @@
                 <a href="#hits">Хиты продаж</a>
                 <a href="#about">О компании</a>
                 <a href="#contacts">Контакты</a>
-                <!-- Кнопка открытия окна корзины -->
                 <a href="#" id="openCartBtn" class="cart-nav-link">Корзина (<span id="cartCount">0</span>)</a>
             </nav>
-             <div class="header-contacts">
+
+            <div class="header-contacts">
                 <a href="tel:+74959522351" class="header-phone">+7 (495) 952-23-51</a>
                 <span class="work-hours">пн.–пт. с 9:00 до 18:00</span>
             </div>
@@ -39,18 +38,16 @@
     <main class="main">
         <div class="container">
             
-             <div class="container">
-            
-            <!-- Секция 1: Заголовок -->
+            <!-- Заголовок магазина -->
             <section id="catalog" class="section">
                 <h1>Интернет-магазин стоматологических материалов</h1>
                 <p class="subtitle">Инструменты, боры и расходные материалы для клиник и зубных техников.</p>
             </section>
 
-            <!-- Трехколоночная сетка: Слева категории | По центру товары | Справа картинка -->
+            <!-- Трехколоночная сетка: Слева категории | По центру товары и О компании | Справа Акция -->
             <div class="shop-layout">
                 
-                <!-- ЛЕВАЯ КОЛОНКА: Категории -->
+                <!-- 1. ЛЕВАЯ КОЛОНКА: Категории -->
                 <aside class="sidebar-left">
                     <div class="sidebar-box">
                         <h3>Категории</h3>
@@ -63,26 +60,27 @@
                             <li><button type="button" class="cat-btn" data-cat="Слепочные">Слепочные материалы</button></li>
                             <li><button type="button" class="cat-btn" data-cat="Дезинфекция">Дезинфекция</button></li>
                             <li><button type="button" class="cat-btn" data-cat="Хирургия">Хирургия и щипцы</button></li>
-                            <li><button type="button" class="cat-btn" data-cat="Прочее">Прочее</button></li>
                         </ul>
                     </div>
                 </aside>
 
-                <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА: Карточки товаров и О компании -->
+                <!-- 2. ЦЕНТРАЛЬНАЯ КОЛОНКА: Товары + О компании -->
                 <div class="center-content">
                     <section id="hits" class="section">
-                        <h2 class="section-title">Хиты продаж</h2>
+                        
+                        <div class="catalog-header">
+                            <h2 id="catalogTitle" class="section-title">Хиты продаж</h2>
+                            <button type="button" id="resetCatBtn" class="reset-cat-btn" style="display: none;">← Все товары</button>
+                        </div>
                         
                         <p id="noResults" class="no-results">По вашему запросу товаров не найдено.</p>
 
                         <div class="products-grid">
                             
-                            <!-- Карточка 1 -->
+                            <!-- Боры SS White -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img">
-                                        <span>Фото: Бор Great White</span>
-                                    </div>
+                                    <div class="product-img"><span>Фото: Бор Great White №2</span></div>
                                     <div class="product-category">Боры SS White</div>
                                     <h3 class="product-title">Бор твердосплавный Great White №2 (уп. 5 шт.)</h3>
                                 </a>
@@ -92,12 +90,34 @@
                                 </div>
                             </article>
 
-                            <!-- Карточка 2 -->
+                            <article class="product-card">
+                                <a href="https://sswhite.ru" target="_blank" class="product-link">
+                                    <div class="product-img"><span>Фото: Алмазный бор Piranha</span></div>
+                                    <div class="product-category">Боры SS White</div>
+                                    <h3 class="product-title">Алмазный бор Piranha шаровидный (уп. 10 шт.)</h3>
+                                </a>
+                                <div class="product-bottom">
+                                    <span class="product-price">1 890 руб.</span>
+                                    <button type="button" class="btn-buy">В корзину</button>
+                                </div>
+                            </article>
+
+                            <article class="product-card">
+                                <a href="https://sswhite.ru" target="_blank" class="product-link">
+                                    <div class="product-img"><span>Фото: Бор EndoGuide</span></div>
+                                    <div class="product-category">Боры SS White</div>
+                                    <h3 class="product-title">Бор твердосплавный EndoGuide для эндодонтии</h3>
+                                </a>
+                                <div class="product-bottom">
+                                    <span class="product-price">2 250 руб.</span>
+                                    <button type="button" class="btn-buy">В корзину</button>
+                                </div>
+                            </article>
+
+                            <!-- Средства защиты -->
                             <article class="product-card">
                                 <a href="media/omg.png" target="_blank" class="product-link">
-                                    <div class="product-img">
-                                        <span>Фото: Маски медицинские</span>
-                                    </div>
+                                    <div class="product-img"><span>Фото: Маски медицинские</span></div>
                                     <div class="product-category">Средства защиты</div>
                                     <h3 class="product-title">Маски защитные трехслойные на резинках (50 шт.)</h3>
                                 </a>
@@ -107,14 +127,24 @@
                                 </div>
                             </article>
 
-                            <!-- Карточка 3 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img">
-                                        <span>Фото: Наконечник</span>
-                                    </div>
+                                    <div class="product-img"><span>Фото: Перчатки нитриловые</span></div>
+                                    <div class="product-category">Средства защиты</div>
+                                    <h3 class="product-title">Перчатки нитриловые неопудренные размер M (100 шт.)</h3>
+                                </a>
+                                <div class="product-bottom">
+                                    <span class="product-price">890 руб.</span>
+                                    <button type="button" class="btn-buy">В корзину</button>
+                                </div>
+                            </article>
+
+                            <!-- Наконечники -->
+                            <article class="product-card">
+                                <a href="https://sswhite.ru" target="_blank" class="product-link">
+                                    <div class="product-img"><span>Фото: Турбинный наконечник</span></div>
                                     <div class="product-category">Наконечники</div>
-                                    <h3 class="product-title">Наконечник турбинный с кнопкой и подсветкой</h3>
+                                    <h3 class="product-title">Наконечник турбинный с кнопкой и LED-подсветкой</h3>
                                 </a>
                                 <div class="product-bottom">
                                     <span class="product-price">18 900 руб.</span>
@@ -122,12 +152,22 @@
                                 </div>
                             </article>
 
-                            <!-- Карточка 4 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img">
-                                        <span>Фото: Эндодонтия</span>
-                                    </div>
+                                    <div class="product-img"><span>Фото: Угловой наконечник</span></div>
+                                    <div class="product-category">Наконечники</div>
+                                    <h3 class="product-title">Наконечник угловой микромоторный 1:1</h3>
+                                </a>
+                                <div class="product-bottom">
+                                    <span class="product-price">12 400 руб.</span>
+                                    <button type="button" class="btn-buy">В корзину</button>
+                                </div>
+                            </article>
+
+                                                        <!-- Эндодонтия -->
+                            <article class="product-card">
+                                <a href="https://sswhite.ru" target="_blank" class="product-link">
+                                    <div class="product-img"><span>Фото: Эндодонтические файлы</span></div>
                                     <div class="product-category">Эндодонтия</div>
                                     <h3 class="product-title">Набор эндодонтических файлов (ассорти, 6 шт.)</h3>
                                 </a>
@@ -137,12 +177,22 @@
                                 </div>
                             </article>
 
-                            <!-- Карточка 5 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img">
-                                        <span>Фото: Слепочная масса</span>
-                                    </div>
+                                    <div class="product-img"><span>Фото: Гуттаперчевые штифты</span></div>
+                                    <div class="product-category">Эндодонтия</div>
+                                    <h3 class="product-title">Штифты гуттаперчевые конусность 04 (60 шт.)</h3>
+                                </a>
+                                <div class="product-bottom">
+                                    <span class="product-price">680 руб.</span>
+                                    <button type="button" class="btn-buy">В корзину</button>
+                                </div>
+                            </article>
+
+                            <!-- Слепочные материалы -->
+                            <article class="product-card">
+                                <a href="https://sswhite.ru" target="_blank" class="product-link">
+                                    <div class="product-img"><span>Фото: Спидекс набор</span></div>
                                     <div class="product-category">Слепочные материалы</div>
                                     <h3 class="product-title">Спидекс набор: база, корригирующий слой и активатор</h3>
                                 </a>
@@ -152,12 +202,10 @@
                                 </div>
                             </article>
 
-                            <!-- Карточка 6 -->
+                            <!-- Дезинфекция -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img">
-                                        <span>Фото: Дез. средство</span>
-                                    </div>
+                                    <div class="product-img"><span>Фото: Абактерил-актив</span></div>
                                     <div class="product-category">Дезинфекция</div>
                                     <h3 class="product-title">Абактерил-актив дезинфицирующее средство (1 л.)</h3>
                                 </a>
@@ -166,50 +214,37 @@
                                     <button type="button" class="btn-buy">В корзину</button>
                                 </div>
                             </article>
-                            <!-- Карточка 7: Хирургия -->
-<article class="product-card">
-    <a href="https://sswhite.ru" target="_blank" class="product-link">
-        <div class="product-img">
-            <span>Фото: Щипцы хирургические</span>
-        </div>
-        <div class="product-category">Хирургия и щипцы</div>
-        <h3 class="product-title">Щипцы для удаления зубов верхние резцовые (нерж. сталь)</h3>
-    </a>
-    <div class="product-bottom">
-        <span class="product-price">3 400 руб.</span>
-        <button type="button" class="btn-buy">В корзину</button>
-    </div>
-</article>
 
-                            <!-- Карточка 8: Прочее -->
-<article class="product-card">
-    <a href="https://sswhite.ru" target="_blank" class="product-link">
-        <div class="product-img">
-            <span>Фото: Артикуляционная бумага</span>
-        </div>
-        <div class="product-category">Прочее</div>
-        <h3 class="product-title">Артикуляционная бумага Bausch 40 мкм (уп. 200 листов)</h3>
-    </a>
-    <div class="product-bottom">
-        <span class="product-price">650 руб.</span>
-        <button type="button" class="btn-buy">В корзину</button>
-    </div>
-                        </article>
-                        </div>
-                    </section>
+                            <!-- Хирургия и щипцы -->
+                            <article class="product-card">
+                                <a href="https://sswhite.ru" target="_blank" class="product-link">
+                                    <div class="product-img"><span>Фото: Щипцы хирургические</span></div>
+                                    <div class="product-category">Хирургия и щипцы</div>
+                                    <h3 class="product-title">Щипцы для удаления зубов верхние резцовые (нерж. сталь)</h3>
+                                </a>
+                                <div class="product-bottom">
+                                    <span class="product-price">3 400 руб.</span>
+                                    <button type="button" class="btn-buy">В корзину</button>
+                                </div>
+                            </article>
 
-                    <!-- Секция 3: О компании -->
+                        </div> <!-- закрывает .products-grid -->
+                    </section> <!-- закрывает #hits -->
+
+                    <!-- Блок О компании строго под карточками в центральной колонке -->
                     <section id="about" class="section info-block">
                         <h2>О компании «Название»</h2>
                         <p>Более 35 лет поставляем сертифицированные стоматологические материалы, боры и оборудование для клиник по всей России.</p>
                     </section>
-                </div>
 
-                <!-- ПРАВАЯ КОЛОНКА: Боковой баннер / картинка -->
+                </div> <!-- закрывает .center-content -->
+
+                <!-- 3. ПРАВАЯ КОЛОНКА: Блок Акции -->
                 <aside class="sidebar-right">
                     <div class="promo-card">
-                        <!-- Сюда можно поставить любую свою картинку (например, src="media/banner.jpg") -->
-                        <img src="https://unsplash.com" alt="Стоматологические инструменты">
+                        <div class="promo-banner-top">
+                            <span>🦷 СС ВАЙТ</span>
+                        </div>
                         <div class="promo-text">
                             <span class="promo-badge">Акция</span>
                             <h4>Бесплатная доставка</h4>
@@ -218,14 +253,15 @@
                     </div>
                 </aside>
 
-            </div>
-        </div>
+            </div> <!-- закрывает .shop-layout -->
+        </div> <!-- закрывает .container -->
+    </main>
 
     <!-- Модальное окно корзины (открывается по кнопке «Корзина» в шапке) -->
     <div id="cartModal" class="cart-modal">
         <div class="cart-modal-content">
             <div class="cart-modal-header">
-                <h2>Ваши покупки (Корзина)</h2>
+                <h2>Ваши покупки</h2>
                 <button type="button" id="closeCartBtn" class="close-modal-btn">✕</button>
             </div>
 
@@ -258,7 +294,7 @@
     <footer id="contacts" class="footer">
         <div class="container">
             <p>Телефон: <a href="tel:+74959522351">+7 (495) 952-23-51</a> | Email: <a href="mailto:trade@sswhite.ru">trade@sswhite.ru</a></p>
-            <p>© 2026 СС Вайт. Все права защищены.</p>
+            <p>© 2026 Название сайта. Все права защищены.</p>
         </div>
     </footer>
       <footer id="contacts" class="footer">
@@ -273,7 +309,7 @@
             </div>
             <div class="footer-col">
                 <p>Телефон: <a href="tel:+74959522351">+7 (495) 952-23-51</a></p>
-                <p class="copyright">© 2026 СС Вайт. Все права защищены.</p>
+                <p class="copyright">© 2026 Название сайта. Все права защищены.</p>
             </div>
         </div>
     </footer>
@@ -479,33 +515,61 @@
                 updateAllUI();
             });
         }
-                // 3. Фильтрация по категориям в левом меню
+                       // 3. Переход в выбранную категорию (как отдельный раздел каталога)
         const catButtons = document.querySelectorAll('.cat-btn');
+        const catalogTitle = document.getElementById('catalogTitle');
+        const resetCatBtn = document.getElementById('resetCatBtn');
+
+        function selectCategory(catKey, catName) {
+            catButtons.forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-cat').toLowerCase() === catKey);
+            });
+
+            // Меняем заголовок над карточками и показываем/скрываем кнопку возврата
+            if (catKey === 'all') {
+                if (catalogTitle) catalogTitle.textContent = 'Хиты продаж';
+                if (resetCatBtn) resetCatBtn.style.display = 'none';
+            } else {
+                if (catalogTitle) catalogTitle.textContent = catName;
+                if (resetCatBtn) resetCatBtn.style.display = 'inline-block';
+            }
+
+            let visibleCount = 0;
+            const allCards = document.querySelectorAll('.product-card');
+
+            allCards.forEach(card => {
+                const category = card.querySelector('.product-category').textContent.toLowerCase();
+                if (catKey === 'all' || category.includes(catKey)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (noResults) {
+                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            // Плавно поднимаем экран к началу выбранной категории
+            if (hitsSection) {
+                hitsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
 
         catButtons.forEach(btn => {
             btn.addEventListener('click', function() {
-                // Подсвечиваем выбранную категорию
-                catButtons.forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-
-                const selectedCat = this.getAttribute('data-cat').toLowerCase();
-                let visibleCount = 0;
-
-                cards.forEach(card => {
-                    const category = card.querySelector('.product-category').textContent.toLowerCase();
-                    if (selectedCat === 'all' || category.includes(selectedCat)) {
-                        card.style.display = 'flex';
-                        visibleCount++;
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-
-                if (noResults) {
-                    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-                }
+                const catKey = this.getAttribute('data-cat').toLowerCase();
+                const catName = this.textContent.trim();
+                selectCategory(catKey, catName);
             });
         });
+
+        if (resetCatBtn) {
+            resetCatBtn.addEventListener('click', function() {
+                selectCategory('all', 'Хиты продаж');
+            });
+        }
 
     </script>
 
