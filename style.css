@@ -1100,3 +1100,516 @@ h1 {
     background-color: #0056b3;
     color: #ffffff;
 }
+/* Делаем смайлик-лупу настоящей кликабельной кнопкой */
+.search-icon {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 6px 8px;
+    font-size: 15px;
+    cursor: pointer !important;
+    pointer-events: auto !important; /* Разрешаем клик */
+    opacity: 0.75;
+    border-radius: 50%;
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.search-icon:hover {
+    opacity: 1;
+    background-color: #eef3f8;
+}
+/* Выделяем кнопку корзины в шапке на компьютере */
+.cart-nav-link {
+    background-color: #0056b3;
+    color: #ffffff !important;
+    padding: 7px 15px;
+    border-radius: 20px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.cart-nav-link:hover {
+    background-color: #003d82;
+    transform: translateY(-1px);
+}
+
+/* На мобильных экранах закрепляем корзину в правом нижнем углу, чтобы её всегда было видно */
+@media screen and (max-width: 820px) {
+    .cart-nav-link {
+        position: fixed !important;
+        bottom: 18px !important;
+        right: 16px !important;
+        z-index: 950 !important;
+        background-color: #1a3c6e !important;
+        color: #ffffff !important;
+        padding: 13px 20px !important;
+        border-radius: 30px !important;
+        font-size: 15px !important;
+        font-weight: bold !important;
+        box-shadow: 0 6px 20px rgba(26, 60, 110, 0.4) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    /* Чуть поднимаем всплывающее уведомление «Товар добавлен», чтобы не перекрывало кнопку корзины */
+    .cart-toast {
+        bottom: 75px !important;
+        right: 16px !important;
+        left: 16px !important;
+        justify-content: space-between;
+    }
+}
+/* ================= ВЫДЕЛЕНИЕ КОРЗИНЫ (ПК + МОБИЛЬНЫЙ) ================= */
+.cart-nav-link {
+    background-color: #0056b3;
+    color: #ffffff !important;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.cart-nav-link:hover {
+    background-color: #003d82;
+    transform: translateY(-1px);
+}
+
+/* На телефоне закрепляем корзину в правом нижнем углу, чтобы её всегда было видно */
+@media screen and (max-width: 820px) {
+    .cart-nav-link {
+        position: fixed !important;
+        bottom: 18px !important;
+        right: 16px !important;
+        z-index: 950 !important;
+        background-color: #1a3c6e !important;
+        color: #ffffff !important;
+        padding: 13px 20px !important;
+        border-radius: 30px !important;
+        font-size: 15px !important;
+        box-shadow: 0 6px 20px rgba(26, 60, 110, 0.45) !important;
+    }
+
+    /* Поднимаем всплывающее уведомление, чтобы оно не закрывало кнопку корзины */
+    .cart-toast {
+        bottom: 76px !important;
+        right: 16px !important;
+        left: 16px !important;
+        justify-content: space-between;
+    }
+}
+
+/* ================= ЧИСТЫЙ ПОДВАЛ БЕЗ ДУБЛЕЙ ================= */
+.footer .container {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.footer-col p {
+    margin: 5px 0;
+}
+/* Аккуратный, приглушенный счетчик внутри кнопки корзины */
+.cart-badge {
+    background-color: rgba(255, 255, 255, 0.2); /* Полупрозрачный фон, сливающийся с кнопкой */
+    color: #e6eef8; /* Мягкий светлый оттенок вместо ярко-белого */
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 12px;
+    line-height: 1.2;
+}
+/* ================= ЕДИНЫЙ СТИЛЬ КНОПОК В ШАПКЕ (ТОЛЬКО НА ПК) ================= */
+.nav {
+    display: flex;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+/* Все ссылки в меню делаем аккуратными кнопками в едином стиле */
+.nav a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;             /* Убираем скачок у «Хиты продаж» */
+    padding: 6px 14px !important;
+    border-radius: 18px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    background-color: #eef3f8;        /* Мягкий светло-синий фон для обычных кнопок */
+    color: #1a3c6e !important;
+    border: 1px solid #d5e0ec;
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background-color: #dce6f2;
+    color: #0056b3 !important;
+    transform: translateY(-1px);
+}
+
+/* Сама кнопка «Корзина» — точно такой же формы и размера, но фирменного синего цвета */
+.nav a.cart-nav-link {
+    background-color: #0056b3 !important;
+    color: #ffffff !important;
+    border-color: #0056b3 !important;
+    gap: 6px !important;
+}
+
+.nav a.cart-nav-link:hover {
+    background-color: #003d82 !important;
+}
+
+/* Счетчик внутри корзины */
+.cart-badge {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 11px !important;
+    font-weight: 700;
+    padding: 1px 6px !important;
+    border-radius: 10px;
+    line-height: 1.2;
+}
+
+/* Возвращаем мобильной версии обычное текстовое меню сверху, а внизу оставляем ТОЛЬКО корзину */
+@media screen and (max-width: 820px) {
+    .nav a:not(.cart-nav-link) {
+        background: transparent !important;
+        border: none !important;
+        padding: 4px 8px !important;
+        border-radius: 0 !important;
+    }
+}
+
+/* ================= ОТСТУП ОТ ШАПКИ И СПОКОЙНЫЙ ЗАГОЛОВОК ================= */
+.sidebar-left,
+.sidebar-right {
+    top: 135px !important; /* Увеличили отступ, чтобы шапка не перекрывала «Категории» */
+}
+
+.catalog-header {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.catalog-header .section-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #334155;
+}
+/* 1. Жестко выравниваем ВСЕ ссылки в шапке, включая «Хиты продаж» */
+.header .nav a {
+    vertical-align: middle !important;
+    transform: none !important;
+    position: static !important;
+    top: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* 2. Делаем заголовок «Хиты продаж» над товарами спокойным и аккуратным */
+#catalogTitle.section-title {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #475569 !important; /* Приглушенный серо-синий вместо яркого */
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.catalog-header {
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 16px !important;
+}
+/* Стили блока выбора доставки в корзине */
+.delivery-box {
+    background-color: #f8fafc;
+    border: 1px solid #dce4ec;
+    border-radius: 16px;
+    padding: 15px;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.delivery-box h4 {
+    color: #1a3c6e;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.delivery-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #333333;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.delivery-input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    margin-top: 8px;
+    outline: none;
+}
+
+.delivery-input:focus {
+    border-color: #0056b3;
+}
+/* Вкладки в окне регистрации/входа */
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    background: #eef3f8;
+    padding: 4px;
+    border-radius: 14px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.auth-tab.active {
+    background: #ffffff;
+    color: #0056b3;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+/* Возвращаем плавающую корзину в правый нижний угол на мобильных экранах */
+@media screen and (max-width: 820px) {
+    .header .nav a.cart-nav-link {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 18px !important;
+        right: 16px !important;
+        z-index: 950 !important;
+        background-color: #1a3c6e !important;
+        color: #ffffff !important;
+        padding: 13px 20px !important;
+        border-radius: 30px !important;
+        font-size: 15px !important;
+        font-weight: bold !important;
+        box-shadow: 0 6px 20px rgba(26, 60, 110, 0.45) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    /* Поднимаем всплывающее уведомление, чтобы не закрывало кнопку корзины */
+    .cart-toast {
+        bottom: 76px !important;
+        right: 16px !important;
+        left: 16px !important;
+        justify-content: space-between;
+    }
+}
+/* Ссылка «Заказать звонок» в шапке */
+.callback-link {
+    font-size: 12px;
+    color: #0056b3;
+    text-decoration: underline;
+    margin-top: 3px;
+    font-weight: 600;
+}
+
+.callback-link:hover {
+    color: #003d82;
+}
+
+/* Поле промокода в корзине */
+.promo-code-box {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 6px 0;
+}
+
+/* Карточка заказа в личном кабинете */
+.order-history-card {
+    background-color: #f8fafc;
+    border: 1px solid #dce4ec;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.order-history-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: #1a3c6e;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #e2e8f0;
+}
+/* Плашки брендов в блоке гарантий */
+.brands-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.brand-badge {
+    background-color: #eef3f8;
+    color: #1a3c6e;
+    border: 1px solid #d5e0ec;
+    padding: 6px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Кнопка «Повторить заказ» в личном кабинете */
+.repeat-order-btn {
+    background-color: #eef3f8;
+    color: #0056b3;
+    border: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: all 0.2s;
+}
+
+.repeat-order-btn:hover {
+    background-color: #0056b3;
+    color: #ffffff;
+}
+/* ================= ФИНАЛЬНЫЕ ШТРИХИ: МЕТКИ, КНОПКА НАВЕРХ, COOKIE ================= */
+.product-card {
+    position: relative;
+}
+
+/* Цветной бейдж в левом верхнем углу карточки (Хит / Новинка) */
+.card-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 4;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    pointer-events: none;
+}
+
+.card-badge.hit {
+    background-color: #ff6b00;
+    color: #ffffff;
+}
+
+.card-badge.new {
+    background-color: #0056b3;
+    color: #ffffff;
+}
+
+/* Статус «● В наличии» перед ценой */
+.stock-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #218838;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.stock-dot {
+    width: 7px;
+    height: 7px;
+    background-color: #28a745;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Кнопка «Наверх» в левом нижнем углу (не мешает корзине справа) */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 900;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #1a3c6e;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+}
+
+.scroll-top-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+    background-color: #0056b3;
+    color: #ffffff;
+    border-color: #0056b3;
+}
+
+/* Плашка Cookie в самом низу экрана */
+.cookie-banner {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1100;
+    background-color: #1a3c6e;
+    color: #ffffff;
+    padding: 14px 20px;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 720px;
+    width: 92%;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+@media screen and (max-width: 600px) {
+    .cookie-banner {
+        flex-direction: column;
+        text-align: center;
+        bottom: 75px; /* Чтобы не перекрывать плавающую корзину на телефоне */
+    }
+}

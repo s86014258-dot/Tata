@@ -9,27 +9,30 @@
 </head>
 <body>
 
-        <!-- Шапка сайта -->
+    <!-- Шапка сайта -->
     <header class="header">
         <div class="container">
             <a href="#" class="logo">Название сайта</a>
             
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="Поиск товаров (бор, маски, наконечник)...">
-                <span class="search-icon">🔍</span>
+                <button type="button" id="searchBtn" class="search-icon" title="Найти">🔍</button>
             </div>
 
             <nav class="nav">
                 <a href="#catalog">Каталог</a>
                 <a href="#hits">Хиты продаж</a>
                 <a href="#about">О компании</a>
+                <a href="#delivery">Доставка и оплата</a>
                 <a href="#contacts">Контакты</a>
-                <a href="#" id="openCartBtn" class="cart-nav-link">Корзина (<span id="cartCount">0</span>)</a>
+                <a href="#" id="openAuthBtn" class="auth-nav-link">👤 Войти</a>
+                <a href="#" id="openCartBtn" class="cart-nav-link">🛒 Корзина <span id="cartCount" class="cart-badge">0</span></a>
             </nav>
 
             <div class="header-contacts">
                 <a href="tel:+74959522351" class="header-phone">+7 (495) 952-23-51</a>
                 <span class="work-hours">пн.–пт. с 9:00 до 18:00</span>
+                <a href="#" id="openCallbackBtn" class="callback-link">Заказать звонок</a>
             </div>
         </div>
     </header>
@@ -38,13 +41,13 @@
     <main class="main">
         <div class="container">
             
-            <!-- Заголовок магазина -->
+            <!-- Секция 1: Заголовок -->
             <section id="catalog" class="section">
                 <h1>Интернет-магазин стоматологических материалов</h1>
                 <p class="subtitle">Инструменты, боры и расходные материалы для клиник и зубных техников.</p>
             </section>
 
-            <!-- Трехколоночная сетка: Слева категории | По центру товары и О компании | Справа Акция -->
+            <!-- Трехколоночная сетка -->
             <div class="shop-layout">
                 
                 <!-- 1. ЛЕВАЯ КОЛОНКА: Категории -->
@@ -60,11 +63,12 @@
                             <li><button type="button" class="cat-btn" data-cat="Слепочные">Слепочные материалы</button></li>
                             <li><button type="button" class="cat-btn" data-cat="Дезинфекция">Дезинфекция</button></li>
                             <li><button type="button" class="cat-btn" data-cat="Хирургия">Хирургия и щипцы</button></li>
+                            <li><button type="button" class="cat-btn" data-cat="Прочее">Прочее</button></li>
                         </ul>
                     </div>
                 </aside>
 
-                <!-- 2. ЦЕНТРАЛЬНАЯ КОЛОНКА: Товары + О компании -->
+                <!-- 2. ЦЕНТРАЛЬНАЯ КОЛОНКА: Товары + О компании + Доставка -->
                 <div class="center-content">
                     <section id="hits" class="section">
                         
@@ -77,10 +81,10 @@
 
                         <div class="products-grid">
                             
-                            <!-- Боры SS White -->
+                            <!-- Карточка 1 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Бор Great White №2</span></div>
+                                    <div class="product-img"><span>Фото: Бор Great White</span></div>
                                     <div class="product-category">Боры SS White</div>
                                     <h3 class="product-title">Бор твердосплавный Great White №2 (уп. 5 шт.)</h3>
                                 </a>
@@ -90,33 +94,9 @@
                                 </div>
                             </article>
 
+                            <!-- Карточка 2 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Алмазный бор Piranha</span></div>
-                                    <div class="product-category">Боры SS White</div>
-                                    <h3 class="product-title">Алмазный бор Piranha шаровидный (уп. 10 шт.)</h3>
-                                </a>
-                                <div class="product-bottom">
-                                    <span class="product-price">1 890 руб.</span>
-                                    <button type="button" class="btn-buy">В корзину</button>
-                                </div>
-                            </article>
-
-                            <article class="product-card">
-                                <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Бор EndoGuide</span></div>
-                                    <div class="product-category">Боры SS White</div>
-                                    <h3 class="product-title">Бор твердосплавный EndoGuide для эндодонтии</h3>
-                                </a>
-                                <div class="product-bottom">
-                                    <span class="product-price">2 250 руб.</span>
-                                    <button type="button" class="btn-buy">В корзину</button>
-                                </div>
-                            </article>
-
-                            <!-- Средства защиты -->
-                            <article class="product-card">
-                                <a href="media/omg.png" target="_blank" class="product-link">
                                     <div class="product-img"><span>Фото: Маски медицинские</span></div>
                                     <div class="product-category">Средства защиты</div>
                                     <h3 class="product-title">Маски защитные трехслойные на резинках (50 шт.)</h3>
@@ -127,24 +107,12 @@
                                 </div>
                             </article>
 
+                            <!-- Карточка 3 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Перчатки нитриловые</span></div>
-                                    <div class="product-category">Средства защиты</div>
-                                    <h3 class="product-title">Перчатки нитриловые неопудренные размер M (100 шт.)</h3>
-                                </a>
-                                <div class="product-bottom">
-                                    <span class="product-price">890 руб.</span>
-                                    <button type="button" class="btn-buy">В корзину</button>
-                                </div>
-                            </article>
-
-                            <!-- Наконечники -->
-                            <article class="product-card">
-                                <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Турбинный наконечник</span></div>
+                                    <div class="product-img"><span>Фото: Наконечник</span></div>
                                     <div class="product-category">Наконечники</div>
-                                    <h3 class="product-title">Наконечник турбинный с кнопкой и LED-подсветкой</h3>
+                                    <h3 class="product-title">Наконечник турбинный с кнопкой и подсветкой</h3>
                                 </a>
                                 <div class="product-bottom">
                                     <span class="product-price">18 900 руб.</span>
@@ -152,22 +120,10 @@
                                 </div>
                             </article>
 
+                            <!-- Карточка 4 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Угловой наконечник</span></div>
-                                    <div class="product-category">Наконечники</div>
-                                    <h3 class="product-title">Наконечник угловой микромоторный 1:1</h3>
-                                </a>
-                                <div class="product-bottom">
-                                    <span class="product-price">12 400 руб.</span>
-                                    <button type="button" class="btn-buy">В корзину</button>
-                                </div>
-                            </article>
-
-                                                        <!-- Эндодонтия -->
-                            <article class="product-card">
-                                <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Эндодонтические файлы</span></div>
+                                    <div class="product-img"><span>Фото: Эндодонтия</span></div>
                                     <div class="product-category">Эндодонтия</div>
                                     <h3 class="product-title">Набор эндодонтических файлов (ассорти, 6 шт.)</h3>
                                 </a>
@@ -177,22 +133,10 @@
                                 </div>
                             </article>
 
+                            <!-- Карточка 5 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Гуттаперчевые штифты</span></div>
-                                    <div class="product-category">Эндодонтия</div>
-                                    <h3 class="product-title">Штифты гуттаперчевые конусность 04 (60 шт.)</h3>
-                                </a>
-                                <div class="product-bottom">
-                                    <span class="product-price">680 руб.</span>
-                                    <button type="button" class="btn-buy">В корзину</button>
-                                </div>
-                            </article>
-
-                            <!-- Слепочные материалы -->
-                            <article class="product-card">
-                                <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Спидекс набор</span></div>
+                                    <div class="product-img"><span>Фото: Слепочная масса</span></div>
                                     <div class="product-category">Слепочные материалы</div>
                                     <h3 class="product-title">Спидекс набор: база, корригирующий слой и активатор</h3>
                                 </a>
@@ -202,10 +146,10 @@
                                 </div>
                             </article>
 
-                            <!-- Дезинфекция -->
+                            <!-- Карточка 6 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
-                                    <div class="product-img"><span>Фото: Абактерил-актив</span></div>
+                                    <div class="product-img"><span>Фото: Дез. средство</span></div>
                                     <div class="product-category">Дезинфекция</div>
                                     <h3 class="product-title">Абактерил-актив дезинфицирующее средство (1 л.)</h3>
                                 </a>
@@ -215,7 +159,7 @@
                                 </div>
                             </article>
 
-                            <!-- Хирургия и щипцы -->
+                            <!-- Карточка 7 -->
                             <article class="product-card">
                                 <a href="https://sswhite.ru" target="_blank" class="product-link">
                                     <div class="product-img"><span>Фото: Щипцы хирургические</span></div>
@@ -228,23 +172,54 @@
                                 </div>
                             </article>
 
-                        </div> <!-- закрывает .products-grid -->
-                    </section> <!-- закрывает #hits -->
+                            <!-- Карточка 8: Прочее -->
+                            <article class="product-card">
+                                <a href="https://sswhite.ru" target="_blank" class="product-link">
+                                    <div class="product-img"><span>Фото: Артикуляционная бумага</span></div>
+                                    <div class="product-category">Прочее</div>
+                                    <h3 class="product-title">Артикуляционная бумага Bausch 40 мкм (уп. 200 листов)</h3>
+                                </a>
+                                <div class="product-bottom">
+                                    <span class="product-price">650 руб.</span>
+                                    <button type="button" class="btn-buy">В корзину</button>
+                                </div>
+                            </article>
 
-                    <!-- Блок О компании строго под карточками в центральной колонке -->
+                        </div>
+                    </section>
+
+                    <!-- Секция 3: О компании -->
                     <section id="about" class="section info-block">
                         <h2>О компании «Название»</h2>
                         <p>Более 35 лет поставляем сертифицированные стоматологические материалы, боры и оборудование для клиник по всей России.</p>
                     </section>
 
-                </div> <!-- закрывает .center-content -->
+                    <!-- Секция 4: Доставка и оплата -->
+                    <section id="delivery" class="section info-block">
+                        <h2>Доставка и оплата</h2>
+                        <p><strong>По Москве и МО:</strong> курьерская доставка на следующий рабочий день — <strong>500 руб.</strong> (при заказе от 5 000 руб. — <strong>бесплатно</strong>).</p>
+                        <p><strong>Самовывоз:</strong> бесплатно из офиса/склада в Москве (пн.–пт. с 9:00 до 18:00).</p>
+                        <p><strong>По России:</strong> отправка транспортными компаниями (СДЭК, Деловые Линии) после оплаты заказа.</p>
+                    </section>
+                    <!-- Секция 5: Бренды и гарантии для клиник -->
+                    <section class="section info-block">
+                        <h2>Официальные поставки и сертификация</h2>
+                        <p style="margin-bottom: 12px;">Все материалы сопровождаются регистрационными удостоверениями Росздравнадзора и декларациями соответствия. Работаем с государственными и частными стоматологическими клиниками по 44-ФЗ и 223-ФЗ.</p>
+                        <div class="brands-row">
+                            <span class="brand-badge">SS White (США)</span>
+                            <span class="brand-badge">Coltene</span>
+                            <span class="brand-badge">Bausch</span>
+                            <span class="brand-badge">NSK</span>
+                            <span class="brand-badge">Kerr</span>
+                        </div>
+                    </section>
 
-                <!-- 3. ПРАВАЯ КОЛОНКА: Блок Акции -->
+                </div>
+
+                <!-- ПРАВАЯ КОЛОНКА: Боковой баннер / Акция -->
                 <aside class="sidebar-right">
                     <div class="promo-card">
-                        <div class="promo-banner-top">
-                            <span>🦷 СС ВАЙТ</span>
-                        </div>
+                        <div class="promo-banner-top">АКЦИЯ</div>
                         <div class="promo-text">
                             <span class="promo-badge">Акция</span>
                             <h4>Бесплатная доставка</h4>
@@ -253,11 +228,17 @@
                     </div>
                 </aside>
 
-            </div> <!-- закрывает .shop-layout -->
-        </div> <!-- закрывает .container -->
+            </div>
+        </div>
     </main>
 
-    <!-- Модальное окно корзины (открывается по кнопке «Корзина» в шапке) -->
+    <!-- Всплывающее уведомление -->
+    <div id="cartToast" class="cart-toast">
+        <span>Товар добавлен в корзину</span>
+        <a href="#" id="toastOpenCart">Открыть</a>
+    </div>
+
+    <!-- Модальное окно Корзины -->
     <div id="cartModal" class="cart-modal">
         <div class="cart-modal-content">
             <div class="cart-modal-header">
@@ -265,16 +246,62 @@
                 <button type="button" id="closeCartBtn" class="close-modal-btn">✕</button>
             </div>
 
-            <div id="cartItems" class="cart-items">
-                <p class="empty-cart">Корзина пока пуста. Нажмите «В корзину» на любом товаре.</p>
-            </div>
+            <div id="cartItemsList"></div>
 
             <div id="cartSummary" class="cart-summary" style="display: none;">
+                
+                <div class="delivery-box">
+                    <h4>Способ получения заказа:</h4>
+                    <label class="delivery-option">
+                        <input type="radio" name="deliveryType" value="pickup" checked>
+                        <span>Самовывоз со склада в Москве — <strong>0 руб.</strong></span>
+                    </label>
+                    <label class="delivery-option">
+                        <input type="radio" name="deliveryType" value="courier">
+                        <span>Курьером по Москве и МО — <strong id="courierPriceLabel">500 руб.</strong> (от 5 000 руб. бесплатно)</span>
+                    </label>
+                    <label class="delivery-option">
+                        <input type="radio" name="deliveryType" value="tk">
+                        <span>Транспортной компанией по РФ (оплата доставки при получении)</span>
+                    </label>
+
+                    <div id="deliveryAddressBlock" style="display: none; margin-top: 10px;">
+                        <input type="text" id="deliveryAddress" class="delivery-input" placeholder="Город, улица, дом, офис/клиника...">
+                        <input type="tel" id="deliveryPhone" class="delivery-input" placeholder="Контактный телефон для курьера">
+                    </div>
+                </div>
+                <!-- Блок промокода -->
+                <div class="promo-code-box">
+                    <input type="text" id="promoInput" class="delivery-input" style="margin-top: 0;" placeholder="Промокод (например, DENT10)">
+                    <button type="button" id="applyPromoBtn" class="btn-buy" style="border: none; cursor: pointer;">Применить</button>
+                </div>
+                <p id="promoStatus" style="font-size: 13px; margin-bottom: 10px; display: none;"></p>
+
                 <div class="cart-total">
                     Итого к оплате: <span id="cartTotal">0</span> руб.
                 </div>
 
-                <div class="qr-payment-block">
+                                <!-- Выбор способа оплаты: СБП или Счёт для клиники -->
+                <div class="delivery-box" style="margin-top: 10px;">
+                    <h4>Способ оплаты:</h4>
+                    <label class="delivery-option">
+                        <input type="radio" name="paymentType" value="qr" checked>
+                        <span>Онлайн по QR-коду (СБП)</span>
+                    </label>
+                    <label class="delivery-option">
+                        <input type="radio" name="paymentType" value="invoice">
+                        <span>Безналичный расчёт для клиники / юр. лица (счёт по ИНН)</span>
+                    </label>
+
+                    <!-- Поля для выставления счёта (появляются при выборе безнала) -->
+                    <div id="invoiceFieldsBlock" style="display: none; margin-top: 10px;">
+                        <input type="text" id="clinicInnInput" class="delivery-input" placeholder="ИНН организации или ИП (10 или 12 цифр)">
+                        <input type="text" id="clinicNameInput" class="delivery-input" placeholder="Название клиники (например, ООО «ДентаПлюс»)">
+                    </div>
+                </div>
+
+                <!-- Блок QR-оплаты (показывается по умолчанию) -->
+                <div id="qrPaymentBlock" class="qr-payment-block">
                     <div class="qr-image-wrap">
                         <img id="qrImage" src="https://qrserver.com" alt="QR-код для оплаты">
                     </div>
@@ -282,296 +309,592 @@
                         <h3>Оплата по QR-коду (СБП)</h3>
                         <p>1. Откройте приложение банка на телефоне.</p>
                         <p>2. Наведите камеру на QR-код слева.</p>
-                        <p>3. Подтвердите платеж на сумму <strong><span id="qrAmount">0</span> руб.</strong></p>
-                        <button type="button" id="clearCartBtn" class="btn-clear">Очистить корзину</button>
+                        <p>3. Подтвердите платеж на сумму <strong id="qrAmountText">0 руб.</strong></p>
+                    </div>
+                </div>
+
+                <!-- Кнопки оформления и очистки корзины -->
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px;">
+                    <button type="button" id="placeOrderBtn" class="btn-buy" style="flex: 1; background-color: #28a745; border: none; cursor: pointer; padding: 12px;">✓ Оформить заказ</button>
+                    <button type="button" id="clearCartBtn" class="btn-clear" style="margin-top: 0; padding: 12px 18px;">Очистить корзину</button>
+                </div>
+
                     </div>
                 </div>
             </div>
         </div>
     </div>
+        <!-- Окно быстрого просмотра товара -->
+    <div id="productModal" class="cart-modal">
+        <div class="cart-modal-content" style="max-width: 520px;">
+            <div class="cart-modal-header">
+                <h2 id="pmCategory" style="font-size: 14px; color: #0056b3; text-transform: uppercase;">Категория</h2>
+                <button type="button" id="closePmBtn" class="close-modal-btn">✕</button>
+            </div>
+            <div class="pm-body">
+                <div id="pmImg" class="product-img" style="height: 210px; margin-bottom: 15px;"></div>
+                <h3 id="pmTitle" style="font-size: 20px; color: #1a3c6e; margin-bottom: 10px;">Название товара</h3>
+                <p id="pmDesc" style="font-size: 14px; color: #555; line-height: 1.5; margin-bottom: 18px;"></p>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid #eef3f8;">
+                    <span id="pmPrice" class="product-price" style="font-size: 22px;">0 руб.</span>
+                    <button type="button" id="pmBuyBtn" class="btn-buy" style="padding: 11px 24px; border: none; cursor: pointer;">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <!-- Подвал с контактами -->
+    <!-- Окно «Заказать звонок» -->
+    <div id="callbackModal" class="cart-modal">
+        <div class="cart-modal-content" style="max-width: 400px;">
+            <div class="cart-modal-header">
+                <h2>Заказать звонок</h2>
+                <button type="button" id="closeCbBtn" class="close-modal-btn">✕</button>
+            </div>
+            <form id="callbackForm">
+                <p style="font-size: 14px; color: #555; margin-bottom: 12px;">Оставьте контакты — менеджер перезвонит в течение 10 минут.</p>
+                <input type="text" id="cbName" class="delivery-input" placeholder="Ваше имя или клиника" required>
+                <input type="tel" id="cbPhone" class="delivery-input" placeholder="+7 (___) ___-__-__" required>
+                <button type="submit" class="btn-buy" style="width: 100%; margin-top: 14px; padding: 11px; border: none; cursor: pointer;">Жду звонка</button>
+            </form>
+            <div id="cbSuccess" style="display: none; text-align: center; padding: 20px 0;">
+                <p style="font-size: 18px; font-weight: bold; color: #28a745; margin-bottom: 6px;">✓ Заявка принята!</p>
+                <p style="font-size: 14px; color: #555;">Мы скоро свяжемся с вами по указанному номеру.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Окно Входа / Регистрации / Личного кабинета -->
+    <div id="authModal" class="cart-modal">
+        <div class="cart-modal-content" style="max-width: 420px;">
+            <div class="cart-modal-header">
+                <h2 id="authModalTitle">Вход в аккаунт</h2>
+                <button type="button" id="closeAuthBtn" class="close-modal-btn">✕</button>
+            </div>
+
+            <!-- Вкладки Вход / Регистрация (для гостей) -->
+            <div id="authGuestView">
+                <div class="auth-tabs">
+                    <button type="button" id="tabLoginBtn" class="auth-tab active">Вход</button>
+                    <button type="button" id="tabRegBtn" class="auth-tab">Регистрация</button>
+                </div>
+
+                <!-- Форма входа -->
+                <form id="loginForm">
+                    <input type="text" id="loginContact" class="delivery-input" placeholder="Email или телефон" required>
+                    <input type="password" id="loginPass" class="delivery-input" placeholder="Пароль" required>
+                    <p id="loginError" style="color: #d93025; font-size: 13px; margin-top: 8px; display: none;">Неверный логин или пароль</p>
+                    <button type="submit" class="btn-buy" style="width: 100%; margin-top: 14px; padding: 11px; border: none; cursor: pointer;">Войти</button>
+                </form>
+
+                <!-- Форма регистрации -->
+                <form id="regForm" style="display: none;">
+                    <input type="text" id="regName" class="delivery-input" placeholder="Ваше имя или название клиники" required>
+                    <input type="text" id="regContact" class="delivery-input" placeholder="Email или телефон" required>
+                    <input type="text" id="regAddress" class="delivery-input" placeholder="Адрес доставки по умолчанию (необязательно)">
+                    <input type="password" id="regPass" class="delivery-input" placeholder="Придумайте пароль" required>
+                    <button type="submit" class="btn-buy" style="width: 100%; margin-top: 14px; padding: 11px; border: none; cursor: pointer;">Создать аккаунт</button>
+                </form>
+            </div>
+
+            <!-- Профиль пользователя (после входа) -->
+            <div id="authProfileView" style="display: none;">
+                <div style="background: #f4f6f9; padding: 15px; border-radius: 14px; margin-bottom: 16px;">
+                    <p style="margin-bottom: 6px;"><strong>Покупатель / Клиника:</strong> <span id="profName"></span></p>
+                    <p style="margin-bottom: 6px;"><strong>Контакт:</strong> <span id="profContact"></span></p>
+                    <p><strong>Адрес доставки:</strong> <span id="profAddress"></span></p>
+                </div>
+                                <h3 style="font-size: 16px; color: #1a3c6e; margin-bottom: 10px;">История ваших заказов:</h3>
+                <div id="userOrdersList" style="max-height: 220px; overflow-y: auto; margin-bottom: 16px;"></div>
+                <button type="button" id="logoutBtn" class="btn-clear" style="width: 100%; padding: 10px;">Выйти из аккаунта</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал и Контакты -->
     <footer id="contacts" class="footer">
-        <div class="container">
-            <p>Телефон: <a href="tel:+74959522351">+7 (495) 952-23-51</a> | Email: <a href="mailto:trade@sswhite.ru">trade@sswhite.ru</a></p>
-            <p>© 2026 Название сайта. Все права защищены.</p>
-        </div>
-    </footer>
-      <footer id="contacts" class="footer">
-        <div class="container">
-            <div class="footer-col">
-                <strong>Название сайта</strong>
+        <div class="container" style="flex-direction: column; align-items: center; text-align: center; gap: 28px;">
+            
+            <div class="footer-top">
+                <p>Телефон: <a href="tel:+74959522351">+7 (495) 952-23-51</a> | Email: <a href="mailto:trade@sswhite.ru">trade@sswhite.ru</a></p>
+                <p>© 2026 Название сайта. Все права защищены.</p>
+            </div>
+
+            <div class="footer-bottom">
+                <p><strong>Название сайта</strong></p>
                 <p>Стоматологические материалы и инструменты</p>
-            </div>
-            <div class="footer-col">
                 <p><strong>Часы работы:</strong> пн.–пт. с 9:00 до 18:00 (сб., вс. — выходной)</p>
-                <p>Email: <a href="mailto:trade@sswhite.ru">trade@sswhite.ru</a></p>
-            </div>
-            <div class="footer-col">
+                <p style="margin-top: 10px;">Email: <a href="mailto:trade@sswhite.ru">trade@sswhite.ru</a></p>
                 <p>Телефон: <a href="tel:+74959522351">+7 (495) 952-23-51</a></p>
-                <p class="copyright">© 2026 Название сайта. Все права защищены.</p>
+                <p style="margin-top: 10px;">© 2026 Название сайта. Все права защищены.</p>
             </div>
+
         </div>
     </footer>
+    <!-- Плавающая кнопка «Наверх» -->
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" title="Наверх">↑</button>
+
+    <!-- Плашка уведомления о Cookie -->
+    <div id="cookieBanner" class="cookie-banner" style="display: none;">
+        <span>Мы используем файлы cookie для сохранения вашей корзины и удобной работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с политикой конфиденциальности.</span>
+        <button type="button" id="acceptCookieBtn" class="btn-buy" style="border: none; cursor: pointer; padding: 7px 16px;">Понятно</button>
+    </div>
 
     <script>
-        // 1. Поиск по товарам
-        const searchInput = document.getElementById('searchInput');
-        const cards = document.querySelectorAll('.product-card');
-        const noResults = document.getElementById('noResults');
-        const hitsSection = document.getElementById('hits');
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const cards = document.querySelectorAll('.product-card');
+            const noResults = document.getElementById('noResults');
+            const hitsSection = document.getElementById('hits');
 
-        if (searchInput) {
-            searchInput.addEventListener('input', function() {
-                const query = this.value.toLowerCase().trim();
+            function filterProducts() {
+                const query = searchInput.value.toLowerCase().trim();
+                const activeCatBtn = document.querySelector('.cat-btn.active');
+                const activeCat = activeCatBtn ? activeCatBtn.dataset.cat : 'all';
                 let visibleCount = 0;
-
-                if (query.length === 1 && hitsSection) {
-                    hitsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
 
                 cards.forEach(card => {
                     const title = card.querySelector('.product-title').textContent.toLowerCase();
-                                   const category = card.querySelector('.product-category').textContent.toLowerCase();
+                    const cat = card.querySelector('.product-category').textContent;
+                    const matchesSearch = title.includes(query) || cat.toLowerCase().includes(query);
+                    const matchesCat = (activeCat === 'all') || cat.includes(activeCat);
 
-                if (title.includes(query) || category.includes(query)) {
-                    card.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+                    if (matchesSearch && matchesCat) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
 
-            if (noResults) {
                 noResults.style.display = visibleCount === 0 ? 'block' : 'none';
             }
-        });
-    }
 
-            // 2. Корзина как на WB (счетчик - 1 шт. + прямо в карточке)
-        let cart = [];
-        const productCards = document.querySelectorAll('.product-card');
-        const openCartBtn = document.getElementById('openCartBtn');
-        const closeCartBtn = document.getElementById('closeCartBtn');
-        const cartModal = document.getElementById('cartModal');
-        const cartCountEl = document.getElementById('cartCount');
-        const cartItemsEl = document.getElementById('cartItems');
-        const cartSummaryEl = document.getElementById('cartSummary');
-        const cartTotalEl = document.getElementById('cartTotal');
-        const qrAmountEl = document.getElementById('qrAmount');
-        const qrImageEl = document.getElementById('qrImage');
-        const clearCartBtn = document.getElementById('clearCartBtn');
+            if (searchInput) {
+                searchInput.addEventListener('input', filterProducts);
+            }
 
-        // Подключаем кнопки «В корзину» в каждой карточке
-        productCards.forEach(card => {
-            const btn = card.querySelector('.btn-buy');
-            if (!btn) return;
+            if (searchBtn && searchInput) {
+                searchBtn.addEventListener('click', () => {
+                    filterProducts();
+                    searchInput.blur();
+                    if (hitsSection) hitsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
 
-            btn.addEventListener('click', function() {
-                const title = card.querySelector('.product-title').textContent;
-                const priceText = card.querySelector('.product-price').textContent;
-                const price = parseInt(priceText.replace(/\D/g, ''), 10);
+            const catBtns = document.querySelectorAll('.cat-btn');
+            const catalogTitle = document.getElementById('catalogTitle');
+            const resetCatBtn = document.getElementById('resetCatBtn');
 
-                changeItemQty(title, price, 1);
+            catBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    catBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    catalogTitle.textContent = btn.dataset.cat === 'all' ? 'Хиты продаж' : btn.textContent;
+                    resetCatBtn.style.display = btn.dataset.cat === 'all' ? 'none' : 'inline-block';
+                    filterProducts();
+                });
             });
-        });
 
-        // Изменение количества товара (+1 или -1)
-        function changeItemQty(title, price, delta) {
-            const existingIndex = cart.findIndex(item => item.title === title);
+            if (resetCatBtn) {
+                resetCatBtn.addEventListener('click', () => {
+                    catBtns[0].click();
+                });
+            }
 
-            if (existingIndex !== -1) {
-                cart[existingIndex].qty += delta;
-                if (cart[existingIndex].qty <= 0) {
-                    cart.splice(existingIndex, 1);
+            let cart = JSON.parse(localStorage.getItem('sswhite_cart')) || [];
+            const cartCountEl = document.getElementById('cartCount');
+            const cartModal = document.getElementById('cartModal');
+            const cartItemsList = document.getElementById('cartItemsList');
+            const cartSummary = document.getElementById('cartSummary');
+            const cartTotalEl = document.getElementById('cartTotal');
+            const qrImage = document.getElementById('qrImage');
+            const qrAmountText = document.getElementById('qrAmountText');
+            const cartToast = document.getElementById('cartToast');
+            const courierPriceLabel = document.getElementById('courierPriceLabel');
+            const deliveryAddressBlock = document.getElementById('deliveryAddressBlock');
+            const deliveryRadios = document.querySelectorAll('input[name="deliveryType"]');
+
+            function formatPrice(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            }
+
+            function getDeliveryCost(goodsSum) {
+                const selected = document.querySelector('input[name="deliveryType"]:checked');
+                const type = selected ? selected.value : 'pickup';
+
+                if (deliveryAddressBlock) {
+                    deliveryAddressBlock.style.display = (type === 'pickup') ? 'none' : 'block';
                 }
-            } else if (delta > 0) {
-                cart.push({ title: title, price: price, qty: 1 });
-            }
 
-            updateAllUI();
-        }
-
-        // Удаление позиции целиком
-        function removeItem(index) {
-            cart.splice(index, 1);
-            updateAllUI();
-        }
-
-        // Обновление и карточек, и шапки, и окна корзины
-        function updateAllUI() {
-            // 1. Обновляем кнопки в карточках (как на WB: «В корзину» <-> «- 2 шт. +»)
-            productCards.forEach(card => {
-                const title = card.querySelector('.product-title').textContent;
-                const priceText = card.querySelector('.product-price').textContent;
-                const price = parseInt(priceText.replace(/\D/g, ''), 10);
-                const bottomBlock = card.querySelector('.product-bottom');
-                const foundItem = cart.find(item => item.title === title);
-
-                // Удаляем старую кнопку или старый счетчик
-                const oldBtn = bottomBlock.querySelector('.btn-buy');
-                const oldCounter = bottomBlock.querySelector('.wb-counter');
-                if (oldBtn) oldBtn.remove();
-                if (oldCounter) oldCounter.remove();
-
-                if (foundItem) {
-                    // Показываем счетчик - N шт. +
-                    const counter = document.createElement('div');
-                    counter.className = 'wb-counter';
-
-                    const minusBtn = document.createElement('button');
-                    minusBtn.type = 'button';
-                    minusBtn.textContent = '−';
-                    minusBtn.onclick = function() { changeItemQty(title, price, -1); };
-
-                    const qtyLabel = document.createElement('span');
-                    qtyLabel.textContent = foundItem.qty + ' шт.';
-
-                    const plusBtn = document.createElement('button');
-                    plusBtn.type = 'button';
-                    plusBtn.textContent = '+';
-                    plusBtn.onclick = function() { changeItemQty(title, price, 1); };
-
-                    counter.appendChild(minusBtn);
-                    counter.appendChild(qtyLabel);
-                    counter.appendChild(plusBtn);
-                    bottomBlock.appendChild(counter);
-                } else {
-                    // Возвращаем обычную кнопку «В корзину»
-                    const buyBtn = document.createElement('button');
-                    buyBtn.type = 'button';
-                    buyBtn.className = 'btn-buy';
-                    buyBtn.textContent = 'В корзину';
-                    buyBtn.onclick = function() { changeItemQty(title, price, 1); };
-                    bottomBlock.appendChild(buyBtn);
+                const isFreeCourier = goodsSum >= 5000;
+                if (courierPriceLabel) {
+                    courierPriceLabel.textContent = isFreeCourier ? '0 руб. (Бесплатно!)' : '500 руб.';
                 }
-            });
 
-            // 2. Считаем общее количество штук в шапке
-            let totalCount = 0;
-            cart.forEach(item => { totalCount += item.qty; });
-            if (cartCountEl) cartCountEl.textContent = totalCount;
-
-            if (!cartItemsEl || !cartSummaryEl) return;
-
-            // 3. Обновляем список внутри окна корзины
-            if (cart.length === 0) {
-                cartItemsEl.innerHTML = '<p class="empty-cart">Корзина пока пуста. Нажмите «В корзину» на любом товаре.</p>';
-                cartSummaryEl.style.display = 'none';
-                return;
+                if (type === 'courier' && !isFreeCourier) {
+                    return 500;
+                }
+                return 0;
             }
 
-            let totalSum = 0;
-            cartItemsEl.innerHTML = '';
+            function updateCartUI() {
+                localStorage.setItem('sswhite_cart', JSON.stringify(cart));
+                const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+                cartCountEl.textContent = totalQty;
 
-            cart.forEach((item, index) => {
-                const itemSum = item.price * item.qty;
-                totalSum += itemSum;
+                cards.forEach(card => {
+                    const title = card.querySelector('.product-title').textContent.trim();
+                    const priceText = card.querySelector('.product-price').textContent;
+                    const price = parseInt(priceText.replace(/\D/g, ''), 10);
+                    const bottom = card.querySelector('.product-bottom');
+                    const existing = cart.find(i => i.title === title);
 
-                const row = document.createElement('div');
-                row.className = 'cart-row';
-                row.innerHTML =
-                    '<span>' + (index + 1) + '. ' + item.title + ' <strong>(' + item.qty + ' шт.)</strong></span>' +
-                    '<div class="cart-row-right">' +
-                        '<strong>' + itemSum.toLocaleString('ru-RU') + ' руб.</strong>' +
-                        '<button type="button" class="remove-item-btn" onclick="removeItem(' + index + ')" title="Убрать товар">✕</button>' +
-                    '</div>';
-                cartItemsEl.appendChild(row);
-            });
+                    const oldBtn = bottom.querySelector('.btn-buy');
+                    const oldCounter = bottom.querySelector('.wb-counter');
+                    if (oldBtn) oldBtn.remove();
+                    if (oldCounter) oldCounter.remove();
 
-            const formattedTotal = totalSum.toLocaleString('ru-RU');
-            if (cartTotalEl) cartTotalEl.textContent = formattedTotal;
-            if (qrAmountEl) qrAmountEl.textContent = formattedTotal;
-            if (qrImageEl) {
-                qrImageEl.src = 'https://qrserver.com_' + totalSum + '_RUB';
+                    if (existing) {
+                        const counter = document.createElement('div');
+                        counter.className = 'wb-counter';
+                        counter.innerHTML = `<button type="button" class="minus-btn">−</button><span>${existing.qty} шт.</span><button type="button" class="plus-btn">+</button>`;
+                        counter.querySelector('.minus-btn').addEventListener('click', () => {
+                            existing.qty--;
+                            if (existing.qty <= 0) cart = cart.filter(i => i.title !== title);
+                            updateCartUI();
+                        });
+                        counter.querySelector('.plus-btn').addEventListener('click', () => {
+                            existing.qty++;
+                            updateCartUI();
+                        });
+                        bottom.appendChild(counter);
+                    } else {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'btn-buy';
+                        btn.textContent = 'В корзину';
+                        btn.addEventListener('click', () => {
+                            cart.push({ title, price, qty: 1 });
+                            updateCartUI();
+                            cartToast.classList.add('show');
+                            setTimeout(() => cartToast.classList.remove('show'), 2500);
+                        });
+                        bottom.appendChild(btn);
+                    }
+                });
+
+                if (cart.length === 0) {
+                    cartItemsList.innerHTML = '<p class="empty-cart">Корзина пока пуста. Нажмите «В корзину» на любом товаре.</p>';
+                    cartSummary.style.display = 'none';
+                    return;
+                }
+
+                cartSummary.style.display = 'block';
+                let goodsSum = 0;
+
+                cartItemsList.innerHTML = cart.map((item, idx) => {
+                    const rowSum = item.price * item.qty;
+                    goodsSum += rowSum;
+                    return `<div class="cart-row"><span>${item.title} (${item.qty} шт.)</span><div class="cart-row-right"><strong>${formatPrice(rowSum)} руб.</strong><button type="button" class="remove-item-btn" data-idx="${idx}" title="Удалить">✕</button></div></div>`;
+                }).join('');
+
+                cartItemsList.querySelectorAll('.remove-item-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        cart.splice(btn.dataset.idx, 1);
+                        updateCartUI();
+                    });
+                });
+
+                const deliveryCost = getDeliveryCost(goodsSum);
+                const finalTotal = goodsSum + deliveryCost;
+
+                cartTotalEl.textContent = formatPrice(finalTotal);
+                qrAmountText.textContent = `${formatPrice(finalTotal)} руб.`;
+                qrImage.src = `https://qrserver.com{finalTotal}_rub`;
             }
 
-            cartSummaryEl.style.display = 'block';
-        }
+            deliveryRadios.forEach(radio => {
+                radio.addEventListener('change', updateCartUI);
+            });
 
-        // Открытие и закрытие окна корзины
-        if (openCartBtn && cartModal) {
-            openCartBtn.addEventListener('click', function(e) {
+            document.getElementById('openCartBtn').addEventListener('click', (e) => {
                 e.preventDefault();
                 cartModal.classList.add('open');
             });
-        }
 
-        if (closeCartBtn && cartModal) {
-            closeCartBtn.addEventListener('click', function() {
+            document.getElementById('toastOpenCart').addEventListener('click', (e) => {
+                e.preventDefault();
+                cartToast.classList.remove('show');
+                cartModal.classList.add('open');
+            });
+
+            document.getElementById('closeCartBtn').addEventListener('click', () => {
                 cartModal.classList.remove('open');
             });
 
-            cartModal.addEventListener('click', function(e) {
-                if (e.target === cartModal) {
-                    cartModal.classList.remove('open');
-                }
+            cartModal.addEventListener('click', (e) => {
+                if (e.target === cartModal) cartModal.classList.remove('open');
             });
-        }
 
-        if (clearCartBtn) {
-            clearCartBtn.addEventListener('click', function() {
+            document.getElementById('clearCartBtn').addEventListener('click', () => {
                 cart = [];
-                updateAllUI();
-            });
-        }
-                       // 3. Переход в выбранную категорию (как отдельный раздел каталога)
-        const catButtons = document.querySelectorAll('.cat-btn');
-        const catalogTitle = document.getElementById('catalogTitle');
-        const resetCatBtn = document.getElementById('resetCatBtn');
-
-        function selectCategory(catKey, catName) {
-            catButtons.forEach(b => {
-                b.classList.toggle('active', b.getAttribute('data-cat').toLowerCase() === catKey);
+                updateCartUI();
             });
 
-            // Меняем заголовок над карточками и показываем/скрываем кнопку возврата
-            if (catKey === 'all') {
-                if (catalogTitle) catalogTitle.textContent = 'Хиты продаж';
-                if (resetCatBtn) resetCatBtn.style.display = 'none';
-            } else {
-                if (catalogTitle) catalogTitle.textContent = catName;
-                if (resetCatBtn) resetCatBtn.style.display = 'inline-block';
+            updateCartUI();
+        });
+                    // Регистрация, вход и личный кабинет
+            const authModal = document.getElementById('authModal');
+            const openAuthBtn = document.getElementById('openAuthBtn');
+            const authModalTitle = document.getElementById('authModalTitle');
+            const authGuestView = document.getElementById('authGuestView');
+            const authProfileView = document.getElementById('authProfileView');
+            const loginForm = document.getElementById('loginForm');
+            const regForm = document.getElementById('regForm');
+            const tabLoginBtn = document.getElementById('tabLoginBtn');
+            const tabRegBtn = document.getElementById('tabRegBtn');
+            const loginError = document.getElementById('loginError');
+
+            function getUsers() {
+                return JSON.parse(localStorage.getItem('sswhite_users')) || [];
             }
 
-            let visibleCount = 0;
-            const allCards = document.querySelectorAll('.product-card');
+            function getCurrentUser() {
+                return JSON.parse(localStorage.getItem('sswhite_current_user')) || null;
+            }
 
-            allCards.forEach(card => {
-                const category = card.querySelector('.product-category').textContent.toLowerCase();
-                if (catKey === 'all' || category.includes(catKey)) {
-                    card.style.display = 'flex';
-                    visibleCount++;
+            function updateAuthUI() {
+                const user = getCurrentUser();
+                if (user) {
+                    openAuthBtn.textContent = `👤 ${user.name}`;
+                    authModalTitle.textContent = 'Личный кабинет';
+                    authGuestView.style.display = 'none';
+                    authProfileView.style.display = 'block';
+
+                    document.getElementById('profName').textContent = user.name;
+                    document.getElementById('profContact').textContent = user.contact;
+                    document.getElementById('profAddress').textContent = user.address || 'Не указан';
+
+                    // Автоподстановка адреса и телефона в корзину
+                    const addrInput = document.getElementById('deliveryAddress');
+                    const phoneInput = document.getElementById('deliveryPhone');
+                    if (addrInput && user.address && !addrInput.value) addrInput.value = user.address;
+                    if (phoneInput && user.contact && !phoneInput.value) phoneInput.value = user.contact;
                 } else {
-                    card.style.display = 'none';
+                    openAuthBtn.textContent = '👤 Войти';
+                    authModalTitle.textContent = 'Вход в аккаунт';
+                    authGuestView.style.display = 'block';
+                    authProfileView.style.display = 'none';
+                }
+            }
+
+            tabLoginBtn.addEventListener('click', () => {
+                tabLoginBtn.classList.add('active');
+                tabRegBtn.classList.remove('active');
+                loginForm.style.display = 'block';
+                regForm.style.display = 'none';
+                authModalTitle.textContent = 'Вход в аккаунт';
+                loginError.style.display = 'none';
+            });
+
+            tabRegBtn.addEventListener('click', () => {
+                tabRegBtn.classList.add('active');
+                tabLoginBtn.classList.remove('active');
+                regForm.style.display = 'block';
+                loginForm.style.display = 'none';
+                authModalTitle.textContent = 'Регистрация';
+            });
+
+            regForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('regName').value.trim();
+                const contact = document.getElementById('regContact').value.trim();
+                const address = document.getElementById('regAddress').value.trim();
+                const pass = document.getElementById('regPass').value;
+
+                const users = getUsers();
+                const newUser = { name, contact, address, pass };
+                users.push(newUser);
+                localStorage.setItem('sswhite_users', JSON.stringify(users));
+                localStorage.setItem('sswhite_current_user', JSON.stringify(newUser));
+
+                regForm.reset();
+                updateAuthUI();
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const contact = document.getElementById('loginContact').value.trim();
+                const pass = document.getElementById('loginPass').value;
+
+                const users = getUsers();
+                const found = users.find(u => u.contact === contact && u.pass === pass);
+
+                if (found) {
+                    localStorage.setItem('sswhite_current_user', JSON.stringify(found));
+                    loginError.style.display = 'none';
+                    loginForm.reset();
+                    updateAuthUI();
+                } else {
+                    loginError.style.display = 'block';
                 }
             });
 
-            if (noResults) {
-                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                localStorage.removeItem('sswhite_current_user');
+                updateAuthUI();
+            });
+
+            openAuthBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                updateAuthUI();
+                authModal.classList.add('open');
+            });
+
+            document.getElementById('closeAuthBtn').addEventListener('click', () => authModal.classList.remove('open'));
+            authModal.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.remove('open'); });
+
+            updateAuthUI();
+            // === ОПЛАТА ПО СЧЁТУ (ИНН), ПОВТОР ЗАКАЗА И ФИКС ПЕРЕСЧЁТА СКИДКИ ===
+            const paymentRadios = document.querySelectorAll('input[name="paymentType"]');
+            const invoiceFieldsBlock = document.getElementById('invoiceFieldsBlock');
+            const qrPaymentBlock = document.getElementById('qrPaymentBlock');
+
+            paymentRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    const isInvoice = radio.value === 'invoice' && radio.checked;
+                    if (invoiceFieldsBlock) invoiceFieldsBlock.style.display = isInvoice ? 'block' : 'none';
+                    if (qrPaymentBlock) qrPaymentBlock.style.display = isInvoice ? 'none' : 'flex';
+                });
+            });
+
+            // Чтобы скидка по промокоду не сбрасывалась при нажатии на + и - в каталоге
+                       if (typeof updateCartUI === 'function') {
+                const origUpdateCartUI = updateCartUI;
+                updateCartUI = function() {
+                    origUpdateCartUI();
+                    if (typeof recalcTotalWithDiscount === 'function' && activeDiscount > 0) {
+                        recalcTotalWithDiscount();
+                    }
+                };
             }
 
-            // Плавно поднимаем экран к началу выбранной категории
-            if (hitsSection) {
-                hitsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Переопределяем отрисовку истории заказов с кнопкой «Повторить заказ»
+            renderUserOrders = function() {
+                const ordersListEl = document.getElementById('userOrdersList');
+                if (!ordersListEl) return;
+                const user = typeof getCurrentUser === 'function' ? getCurrentUser() : null;
+                const allOrders = JSON.parse(localStorage.getItem('sswhite_orders')) || [];
+                const myOrders = user ? allOrders.filter(o => o.userContact === user.contact) : allOrders;
+
+                if (myOrders.length === 0) {
+                    ordersListEl.innerHTML = '<p style="font-size: 13px; color: #666;">У вас пока нет оформленных заказов.</p>';
+                    return;
+                }
+
+                ordersListEl.innerHTML = myOrders.slice().reverse().map((order, revIdx) => {
+                    const realIdx = allOrders.indexOf(order);
+                    return `
+                        <div class="order-history-card">
+                            <div class="order-history-header">
+                                <span>Заказ №${order.id} от ${order.date}</span>
+                                <span>${formatPrice(order.total)} руб.</span>
+                            </div>
+                            <div style="color: #475569; margin-bottom: 4px;">${order.items.join(', ')}</div>
+                            <div style="font-size: 12px; color: #0056b3;">Способ: ${order.delivery}</div>
+                            <button type="button" class="repeat-order-btn" data-order-idx="${realIdx}">↻ Повторить заказ</button>
+                        </div>
+                    `;
+                }).join('');
+
+                ordersListEl.querySelectorAll('.repeat-order-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const order = allOrders[btn.dataset.orderIdx];
+                        if (!order) return;
+
+                        // Восстанавливаем товары из текста заказа в корзину
+                        order.items.forEach(itemStr => {
+                            const match = itemStr.match(/^(.*)\s\((\d+)\sшт\.\)$/);
+                            if (match) {
+                                const title = match[1].trim();
+                                const qty = parseInt(match[2], 10);
+                                // Находим цену товара на странице
+                                let price = 0;
+                                cards.forEach(c => {
+                                    if (c.querySelector('.product-title').textContent.trim() === title) {
+                                        price = parseInt(c.querySelector('.product-price').textContent.replace(/\D/g, ''), 10);
+                                    }
+                                });
+                                if (price > 0) {
+                                    const existing = cart.find(i => i.title === title);
+                                    if (existing) existing.qty += qty;
+                                    else cart.push({ title, price, qty });
+                                }
+                            }
+                        });
+
+                        updateCartUI();
+                        authModal.classList.remove('open');
+                        cartModal.classList.add('open');
+                    });
+                });
+            };
+            // === МЕТКИ НА КАРТОЧКАХ, КНОПКА «НАВЕРХ» И ПЛАШКА COOKIE ===
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach((card, index) => {
+                // Добавляем плашку «Хит» на 1, 3, 5 карточки и «Новинка» на 4 и 8
+                if (index === 0 || index === 2 || index === 4) {
+                    const badge = document.createElement('span');
+                    badge.className = 'card-badge hit';
+                    badge.textContent = 'Хит';
+                    card.appendChild(badge);
+                } else if (index === 3 || index === 7) {
+                    const badge = document.createElement('span');
+                    badge.className = 'card-badge new';
+                    badge.textContent = 'Новинка';
+                    card.appendChild(badge);
+                }
+
+                // Добавляем статус «● В наличии» перед ценой
+                const bottom = card.querySelector('.product-bottom');
+                if (bottom && !card.querySelector('.stock-status')) {
+                    const stock = document.createElement('div');
+                    stock.className = 'stock-status';
+                    stock.innerHTML = '<span class="stock-dot"></span> В наличии';
+                    card.insertBefore(stock, bottom);
+                }
+            });
+
+            // Кнопка «Наверх»
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            if (scrollTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        scrollTopBtn.classList.add('visible');
+                    } else {
+                        scrollTopBtn.classList.remove('visible');
+                    }
+                });
+
+                scrollTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
             }
-        }
 
-        catButtons.forEach(btn => {
-            btn.addEventListener('click', function() {
-                const catKey = this.getAttribute('data-cat').toLowerCase();
-                const catName = this.textContent.trim();
-                selectCategory(catKey, catName);
-            });
-        });
-
-        if (resetCatBtn) {
-            resetCatBtn.addEventListener('click', function() {
-                selectCategory('all', 'Хиты продаж');
-            });
-        }
-
-    </script>
+            // Плашка Cookie
+            const cookieBanner = document.getElementById('cookieBanner');
+            const acceptCookieBtn = document.getElementById('acceptCookieBtn');
+            if (cookieBanner && acceptCookieBtn) {
+                if (!localStorage.getItem('sswhite_cookie_ok')) {
+                    cookieBanner.style.display = 'flex';
+                }
+                acceptCookieBtn.addEventListener('click', () => {
+                    localStorage.setItem('sswhite_cookie_ok', '1');
+                    cookieBanner.style.display = 'none';
+                });
+            }
 
     </script>
 </body>
